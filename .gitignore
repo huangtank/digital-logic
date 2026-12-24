@@ -1,0 +1,6 @@
+# 只放遊戲本體。設計稿、舊版本和測試留在自己的電腦
+/design/
+/test/
+.claude/
+.DS_Store
+Thumbs.db

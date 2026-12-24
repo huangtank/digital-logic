@@ -1,0 +1,70 @@
+/* 首頁、設定、過場的樣式 */
+
+/* ── 首頁 ── */
+.home{position:relative;height:100dvh;min-height:320px;overflow:hidden;background:#071F22}
+.scene,.scene>svg,.air,.haze{position:absolute;inset:0;display:block}
+/* 線的三種樣子：1 是亮黃，0 是細的青灰線；還沒接到零件、貼在板面上的銅線淡一點 */
+.net .hal,.net .hi{display:none}.net .lo,.net .dot,.net .lead{fill:#7FA6A8}
+.net.on .hal{display:inline;fill:var(--hi);opacity:.2}.net.on .hi{display:inline}.net.on .hi,.net.on .dot,.net.on .lead{fill:var(--hi)}.net.on .lo{display:none}
+.net.run:not(.on){opacity:.5}
+/* 遠處比較暗。板面退得多，通電的零件只退一點，所以亮的地方會浮出來，標題也有地方站 */
+.air{background:linear-gradient(200deg,#071F22 6%,rgb(7 31 34/.72) 26%,transparent 56%)}
+.haze{background:linear-gradient(200deg,rgb(7 31 34/.6),transparent 30%);pointer-events:none}
+.home>h1,.home>nav{z-index:1}
+.home h1{position:absolute;left:clamp(20px,4.4vw,72px);top:clamp(16px,5.6vh,64px);font-size:clamp(40px,min(7vw,12.5vh),120px);font-weight:900;line-height:1.1;letter-spacing:-.005em}
+.home nav{position:absolute;right:clamp(16px,4.4vw,72px);bottom:clamp(14px,4.8vh,48px);display:flex;gap:10px}
+.home nav .btn{min-height:48px;box-shadow:0 4px 0 #0E3236}.home nav .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0E3236}
+/* 躺在板子上的按鈕。位置和傾斜由 front.js 的 pin() 給 */
+.plug,.flip,.gosh,.lid{position:absolute;left:0;top:0;transform-origin:0 0}
+@property --mx{syntax:"<number>";inherits:false;initial-value:0}@property --my{syntax:"<number>";inherits:false;initial-value:0}
+/* 板子只畫一次，之後由顯示卡搬動 */
+.scene,.up,.lid{will-change:transform}.scene text{text-rendering:geometricPrecision}
+.up,.flip,.plug,.lid{--mx:0;--my:0}.up,.flip{translate:calc(var(--mx)*4px) calc(var(--my)*3px);transition:translate .35s cubic-bezier(.2,.7,.3,1)}
+[data-lv]{cursor:pointer}[data-lv]:hover{filter:brightness(1.07) contrast(1.05)}
+/* 主按鈕是下一個零件，浮在它的空位上；按下去就插到底 */
+.plug{border-radius:14px;color:transparent}.plug,.lid{translate:calc(var(--mx)*11px) calc(var(--my)*8px - 26px);transition:translate .18s cubic-bezier(.2,.8,.3,1)}
+.lid{pointer-events:none;animation:float 1.9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-6px)}}
+.plug:hover,.plug:hover+.lid{translate:calc(var(--mx)*11px) calc(var(--my)*8px - 32px)}
+.plug:active,.plug.hit,:is(.plug:active,.plug.hit)+.lid{translate:0 0;transition-duration:.06s}:is(.plug:active,.plug.hit)+.lid{animation:none}
+.gosh{background:#051416;opacity:.5;border-radius:18px;filter:blur(10px);transition:opacity .1s}.scene:has(.plug:active,.plug.hit) .gosh{opacity:.9}
+@media(max-aspect-ratio:1/1){
+.home h1{font-size:min(14.2vw,120px);left:5vw}
+.haze{background:linear-gradient(0deg,rgb(7 31 34/.92) 40px,rgb(7 31 34/.7) 96px,transparent 190px),linear-gradient(200deg,rgb(7 31 34/.6),transparent 30%)}
+.home nav{left:12px;right:12px;gap:6px;justify-content:center}.home nav .btn{flex:1 1 auto;padding:0 8px;min-width:44px;max-width:180px}}
+
+/* ── 設定：板子上的一塊控制面板 ── 淺色的板子，左邊挖一格深色的放推桿 */
+.scene{transition:scale .38s cubic-bezier(.2,.8,.2,1);transform-origin:100% 100%}.aside .scene{scale:1.07}
+.deck{display:grid;grid-template-columns:auto 252px;gap:18px 26px;width:max-content;max-width:100%;max-height:100%;overflow:auto;box-sizing:border-box;padding:22px 24px 24px;border-radius:14px;background:var(--tile);color:var(--ink);box-shadow:0 9px 0 var(--shade),0 30px 44px rgb(5 20 22/.55)}
+.deck header{grid-column:1/3;display:flex;justify-content:space-between;align-items:center}.deck h2{font-size:26px;font-weight:900}
+.mixer{--h:236px;display:flex;gap:18px;padding:22px 22px 14px;border-radius:9px;background:var(--m900);color:var(--white);box-shadow:inset 0 5px 0 #051A1D}
+.mixer :focus-visible{outline-color:var(--hi)}
+.ch{width:72px;display:grid;justify-items:center;gap:2px;font-weight:700}.ch output{font-size:26px;font-weight:600;line-height:1.3;margin-top:8px}
+/* 推桿是轉了 90 度的 range：方向鍵、滑鼠、手指都照樣能用。左右兩排刻度，十格 */
+.fader{position:relative;width:72px;height:var(--h);background:linear-gradient(var(--m600) 2px,transparent 0) 0 17px/10px calc((100% - 36px)/10) repeat-y,linear-gradient(var(--m600) 2px,transparent 0) 100% 17px/10px calc((100% - 36px)/10) repeat-y}
+.fader::after{content:"";position:absolute;inset:auto 0 0;height:15px;background:var(--m900)}
+.fader input{position:absolute;z-index:1;left:50%;top:50%;width:var(--h);height:64px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);appearance:none;-webkit-appearance:none;background:none;border-radius:6px;cursor:grab;touch-action:none}.fader input:active{cursor:grabbing}
+.fader input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--m400) var(--v),#051416 var(--v))}
+.fader input::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--m400) var(--v),#051416 var(--v))}
+.fader input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:54px;margin-top:-21px;border-radius:5px;background:linear-gradient(90deg,var(--shade) 7px,transparent 7px),linear-gradient(90deg,transparent 19px,var(--ink) 19px 22px,transparent 22px),var(--tile);box-shadow:-8px 0 10px rgb(5 20 22/.6)}
+.fader input::-moz-range-thumb{width:34px;height:54px;border:0;border-radius:5px;background:linear-gradient(90deg,var(--shade) 7px,transparent 7px),linear-gradient(90deg,transparent 19px,var(--ink) 19px 22px,transparent 22px),var(--tile)}
+.fader input:active::-webkit-slider-thumb{box-shadow:-3px 0 4px rgb(5 20 22/.7)}
+/* 現在的音量：十四格燈 */
+.vu{width:20px;height:var(--h);background:repeating-linear-gradient(0deg,#17464B 0 calc(var(--h)/14 - 4px),transparent 0 calc(var(--h)/14))}
+.vu i{display:block;height:100%;clip-path:inset(100% 0 0 0);background:repeating-linear-gradient(0deg,var(--hi) 0 calc(var(--h)/14 - 4px),transparent 0 calc(var(--h)/14))}
+.quiet .ch output,.quiet .fader input{opacity:.38}
+.keys{display:flex;flex-direction:column;gap:12px}.keys .tg{justify-content:space-between;font:700 17px var(--sans)}
+.pace{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 1fr auto;gap:6px 0;border-radius:9px;box-shadow:inset 0 0 0 1.6px var(--ink);padding:10px 6px 6px}
+.pace p{grid-column:1/4;padding:0 10px;font-weight:700;font-size:17px}
+.relay{grid-column:1/4;width:100%;height:100%;min-height:56px;border-radius:5px;background:var(--m900)}
+.pace button{min-height:44px;border-radius:5px;text-align:center;font-weight:700}.pace button:hover{background:#D6E1DB}.pace button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.ghost{position:fixed;z-index:20;pointer-events:none}.ghost .deck{width:100%;height:100%;overflow:hidden}
+@media(max-width:640px){.veil:has(.deck){padding:14px}.deck{grid-template-columns:minmax(0,1fr);width:100%;gap:14px;padding:16px 16px 18px}.deck header{grid-column:1}.mixer{justify-content:space-evenly;--h:min(236px,26dvh)}.keys{display:grid;grid-template-columns:1fr 1fr}.pace,.deck #io{grid-column:1/3}}
+@media(max-width:640px) and (max-height:760px),(max-height:480px){.relay{display:none}}
+@media(max-height:480px){.mixer{--h:max(120px,35dvh);padding-top:14px}.deck{padding:12px 20px 16px;gap:10px 22px}.keys{gap:8px}}
+
+/* ── 過場 ── 新舊兩頁和近照疊成幾層，每一層的位置由 motion.js 交給顯示卡一格一格搬 */
+.near,.pad,.fly,.hold{position:fixed;overflow:hidden;transform-origin:0 0;will-change:transform,opacity}
+.near,.pad{left:0;top:0;pointer-events:none;opacity:.001}.near{z-index:10;background:var(--m800)}.pad{z-index:12}
+.fly,.hold{inset:0;background:var(--m900)}.fly{z-index:13;opacity:0}
+/* 換步驟：上面那一頁有影子 */
+.under,.above{position:relative;background:var(--m900);will-change:transform}.under{z-index:10}.above{z-index:12;box-shadow:0 0 36px rgb(5 20 22/.45)}
